@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o conforme abaixo. If you use this software, please cite it as below."
+title: "Tax Incidence Lab: cashback e incidência tributária"
+type: software
+authors:
+  - family-names: Contreras
+    given-names: Luis Felipe Tarouquela
+    affiliation: "Universidade Federal Fluminense (PPGE/UFF)"
+    orcid: "https://orcid.org/0009-0009-0387-0558"
+version: 0.1.0
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/lftcontreras/tax-incidence-lab"
+url: "https://lftcontreras.github.io/tax-incidence-lab/"
+abstract: >-
+  Painel interativo de código aberto e módulo em Python para analisar a
+  incidência distributiva dos tributos sobre o consumo e do cashback da
+  reforma tributária brasileira (EC 132/2023 e LC 214/2025), com resultados
+  preliminares de microssimulação a partir da POF 2024-2025 (IBGE).
+keywords:
+  - tax incidence
+  - cashback
+  - consumption tax
+  - microsimulation
+  - Kakwani index
+  - Brazil
+  - POF
