@@ -176,10 +176,10 @@
     const py = ['python incidence.py cenario.csv --output cenario.json ' + BS, '  --source "POF 2024-2025 (IBGE); versão do processamento" ' + BS,
       '  --scenario "Reforma IBS/CBS 28%, cashback LC 214/2025" ' + BS, '  --unit "Pessoa; R$/mês per capita; peso de pessoas"'].join(NL);
     const two = el('div', 'twocol'); two.append(code(t.stataTitle, stata), code(t.pyTitle, py)); wrap.append(two);
-    const year = new Date().getFullYear();
-    const abnt = 'CONTRERAS, Luis Felipe Tarouquela. Tax Incidence Lab: cashback e incidência tributária. Niterói: PPGE/UFF, ' + year + '. Disponível em: https://lftcontreras.github.io/tax-incidence-lab/. Acesso em: ' + new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) + '.';
-    const bib = ['@misc{contreras_taxincidencelab_' + year + ',', '  author = {Contreras, Luis Felipe Tarouquela},', '  title  = {Tax Incidence Lab: cashback e incid{' + BS + '^e}ncia tribut{' + BS + "'a}ria},",
-      '  year   = {' + year + '},', '  howpublished = {' + BS + 'url{https://lftcontreras.github.io/tax-incidence-lab/}},', '  note   = {PPGE/UFF}', '}'].join(NL);
+    const year = 2026;
+    const abnt = 'CONTRERAS, Luis Felipe Tarouquela. Tax Incidence Lab: cashback e incidência tributária. Versão 0.1.0. Niterói: PPGE/UFF, ' + year + '. Software. DOI: 10.5281/zenodo.25468412. Disponível em: https://doi.org/10.5281/zenodo.25468412. Acesso em: ' + new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) + '.';
+    const bib = ['@software{contreras_taxincidencelab_' + year + ',', '  author = {Contreras, Luis Felipe Tarouquela},', '  title  = {Tax Incidence Lab: cashback e incid{' + BS + '^e}ncia tribut{' + BS + "'a}ria},",
+      '  year   = {' + year + '},', '  version = {0.1.0},', '  doi    = {10.5281/zenodo.25468412},', '  url    = {https://doi.org/10.5281/zenodo.25468412},', '  note   = {PPGE/UFF}', '}'].join(NL);
     const cite = el('div', 'twocol'); cite.append(code(t.citeTitle + ' · ABNT', abnt), code(t.citeTitle + ' · BibTeX', bib)); wrap.append(cite);
     wrap.append(el('p', 'note', t.citeNote));
     const faq = el('div', 'faq'); faq.append(el('h3', null, t.faqTitle));
