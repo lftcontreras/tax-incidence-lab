@@ -1,5 +1,7 @@
 # Laboratório de incidência tributária
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25468412.svg)](https://doi.org/10.5281/zenodo.25468412)
+
 **Luis Felipe Tarouquela Contreras · Economia aplicada, tributação e desigualdade**
 
 Ferramenta em Python para analisar a incidência distributiva de um tributo e de sua devolução. Relacionada à agenda de pesquisa de mestrado no PPGE/UFF sobre cashback, cesta básica e regressividade.
@@ -61,9 +63,9 @@ Os quatro cenários ficam em `data/manifest.json`: efeito do cashback dentro da 
 
 ## Como citar
 
-CONTRERAS, Luis Felipe Tarouquela. **Tax Incidence Lab**: cashback e incidência tributária. Niterói: PPGE/UFF, 2026. Disponível em: https://lftcontreras.github.io/tax-incidence-lab/.
+CONTRERAS, Luis Felipe Tarouquela. **Tax Incidence Lab**: cashback e incidência tributária. Versão 0.1.0. Niterói: PPGE/UFF, 2026. Software. DOI: 10.5281/zenodo.25468412. Disponível em: https://doi.org/10.5281/zenodo.25468412.
 
-Versão 0.1.0 (dezembro de 2026), com resultados preliminares. Código-fonte: https://github.com/lftcontreras/tax-incidence-lab. Os metadados de citação estão em `CITATION.cff`.
+Versão 0.1.0 (dezembro de 2026), com resultados preliminares. Código-fonte: https://github.com/lftcontreras/tax-incidence-lab. Os metadados de citação estão em `CITATION.cff`. O DOI 10.5281/zenodo.25468412 aponta sempre para a versão mais recente; a versão 0.1.0 tem o DOI 10.5281/zenodo.25468413.
 
 ## Licença
 
