@@ -8,6 +8,14 @@ authors:
     affiliation: "Universidade Federal Fluminense (PPGE/UFF)"
     orcid: "https://orcid.org/0009-0009-0387-0558"
 version: 0.1.0
+doi: 10.5281/zenodo.25468412
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25468412
+    description: "DOI conceito (todas as versões)"
+  - type: doi
+    value: 10.5281/zenodo.25468413
+    description: "DOI da versão 0.1.0"
 date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/lftcontreras/tax-incidence-lab"
