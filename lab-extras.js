@@ -90,62 +90,37 @@
     }
   }[lang] || null;
   const t = T || {};
+  const ui = ({
+    pt: { chart: 'Magnitude do índice de Kakwani', loadError: 'Não foi possível carregar os dados da pesquisa. Tente novamente ou explore os dados fictícios.', source: 'Fonte: ', scenario: 'Cenário: ', unit: 'Unidade: ' },
+    en: { chart: 'Magnitude of the Kakwani index', loadError: 'Research data could not be loaded. Try again or explore the synthetic example.', source: 'Source: ', scenario: 'Scenario: ', unit: 'Unit: ' },
+    es: { chart: 'Magnitud del índice de Kakwani', loadError: 'No se pudieron cargar los datos de la investigación. Inténtelo de nuevo o explore el ejemplo ficticio.', source: 'Fuente: ', scenario: 'Escenario: ', unit: 'Unidad: ' }
+  })[lang] || {};
   const NL = String.fromCharCode(10), BS = String.fromCharCode(92);
   const nf = (x, n = 3) => (x === null || x === undefined) ? '—' : x.toLocaleString(lang === 'en' ? 'en-US' : lang === 'es' ? 'es-ES' : 'pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-
-  /* ---------- styles ---------- */
-  const css = [
-    '.research{margin:22px 0 8px;padding:26px;border-radius:14px;background:linear-gradient(135deg,#0f3138,#17545a);color:#eaf4f1;box-shadow:0 10px 30px #0f313822}',
-    '.research h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:-.02em;font-weight:500}',
-    '.research .sub{margin:8px 0 20px;font-size:13px;line-height:1.7;color:#bfd8d3;max-width:820px}',
-    '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}',
-    '.kpi{background:#ffffff10;border:1px solid #ffffff1f;border-radius:10px;padding:14px 16px}',
-    '.kpi b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}',
-    '.kpi span{display:block;font-size:11px;line-height:1.5;color:#b8d2cd;margin-top:4px}',
-    '.kpi.hl{background:#dcaa6926;border-color:#dcaa6966}.kpi.hl b{color:#f3d29f}',
-    '.kbar{margin:18px 0 4px;display:grid;gap:8px}',
-    '.kbar div{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:10px;font-size:12px;color:#cfe3df}',
-    '.kbar i{display:block;height:12px;border-radius:6px;background:#dcaa69;transform-origin:left;animation:grow .9s ease-out both}',
-    '.kbar div:nth-child(1) i{background:#e07a5f}.kbar div:nth-child(3) i{background:#7fc8b3}',
-    '@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
-    '.kbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}',
-    '.knote{font-size:11px;color:#9fbdb7;margin:0 0 16px}',
-    '.scen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
-    '.scen>span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9c9c3;margin-right:4px}',
-    '.scen button{border:1px solid #ffffff40;background:transparent;color:#eaf4f1;border-radius:7px;padding:9px 14px;cursor:pointer}',
-    '.scen button[aria-pressed=true]{background:#eaf4f1;color:#123e45}',
-    '.scen button.cta{background:#dcaa69;border-color:#dcaa69;color:#1b2f33}',
-    '.toolkit{display:grid;gap:18px}',
-    '.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}',
-    '.step{background:#fff;border:1px solid #dbe5e4;border-radius:12px;padding:20px;position:relative}',
-    '.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#187b77;color:#fff;font-size:13px;margin-bottom:10px}',
-    '.step h3{margin:0 0 6px;font-size:15px}.step p{margin:0;font-size:12.5px;line-height:1.7;color:#4f6a6e}',
-    '.codebox{background:#0f2a30;color:#d8ece7;border-radius:12px;padding:16px 18px;position:relative}',
-    '.codebox h3{margin:0 0 10px;font-size:13px;color:#a9d0c8;font-weight:600}',
-    '.codebox pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
-    '.codebox button{position:absolute;top:12px;right:12px;background:#ffffff14;color:#d8ece7;border:1px solid #ffffff30;border-radius:6px;padding:5px 10px;cursor:pointer}',
-    '.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}',
-    '.toolkit .dl{justify-self:start;background:#187b77;color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}',
-    '.faq details{background:#fff;border:1px solid #dbe5e4;border-radius:10px;padding:12px 16px;margin:8px 0}',
-    '.faq summary{cursor:pointer;font-weight:600;font-size:13px}.faq p{font-size:12.5px;line-height:1.7;color:#4f6a6e;margin:8px 0 0}',
-    '.toolkit .note{font-size:12px;color:#5d777a}',
-    '@media(max-width:700px){.kbar div{grid-template-columns:1fr 70px}.kbar div>span{grid-column:1/-1}}',
-    '@media(prefers-reduced-motion:reduce){.kbar i{animation:none}}',
-    '@media print{.research{background:#fff;color:#000;box-shadow:none;border:1px solid #ccc}.scen{display:none}}'
-  ].join(NL);
-  const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 
   /* ---------- demo: clearer Kakwani label ---------- */
   const prevRender = window.render || render;
   const wrapRender = function (d) {
     prevRender(d);
+    document.querySelectorAll('.scen button[data-id]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    const notice = document.getElementById('notice');
+    notice.dataset.mode = d && d.demo ? 'demo' : 'upload';
+    const value = document.getElementById('kakwani');
+    if (value) value.classList.toggle('number-text', Boolean(d && d.demo));
     if (d && d.demo) {
       const k = document.getElementById('kakwani'); if (k) k.textContent = t.demoK;
       document.querySelectorAll('#progressivity text').forEach(n => { if (/Indefinid|Undefined/.test(n.textContent)) n.textContent = t.demoK; });
     }
   };
   render = wrapRender; // eslint-disable-line no-global-assign
+  const prevReset = reset;
+  reset = function () {
+    prevReset();
+    document.querySelectorAll('.scen button[data-id]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    document.getElementById('notice').dataset.mode = 'error';
+    document.getElementById('kakwani').classList.remove('number-text');
+  };
 
   /* ---------- toolkit tab ---------- */
   function copyBtn(box, text) {
@@ -192,7 +167,10 @@
   /* ---------- research presets ---------- */
   async function loadResearch() {
     let man;
-    try { const r = await fetch('data/manifest.json', { cache: 'no-cache' }); if (!r.ok) return; man = await r.json(); } catch (e) { return; }
+    try { const r = await fetch('data/manifest.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('Data unavailable'); man = await r.json(); } catch (e) {
+      if (!current) { const n = document.getElementById('notice'); n.textContent = ui.loadError; n.dataset.mode = 'error'; }
+      return;
+    }
     const files = {};
     if (man.data) Object.assign(files, man.data);
     else await Promise.all(man.scenarios.map(async s => { const r = await fetch('data/' + s.file, { cache: 'no-cache' }); files[s.id] = await r.json(); }));
@@ -201,15 +179,17 @@
     box.append(el('h2', null, t.researchTitle), el('p', 'sub', t.researchSub));
     const h = man.headline, k = el('div', 'kpis');
     const kpi = (v, l, hl) => { const d = el('div', 'kpi' + (hl ? ' hl' : '')); d.append(el('b', null, v), el('span', null, l)); return d; };
-    k.append(kpi(nf(h.k_atual), t.kAtual), kpi(nf(h.k_ref), t.kRef), kpi(nf(h.k_refcb), t.kRefcb),
-      kpi(nf(h.reducao_pct, 1) + '%', t.reduction + ' · ' + t.reductionNote, true), kpi(nf(h.gini), t.gini), kpi(nf(h.elegiveis_pct, 1) + '%', t.eligible));
-    box.append(k);
+    k.append(kpi(nf(h.reducao_pct, 1) + '%', t.reduction + ' · ' + t.reductionNote, true), kpi(nf(h.gini), t.gini), kpi(nf(h.elegiveis_pct, 1) + '%', t.eligible));
+    const evidence = el('div', 'evidence-grid'), chart = el('div', 'kbar-panel');
+    chart.append(el('h3', null, ui.chart));
     const bars = el('div', 'kbar'), m = Math.max(Math.abs(h.k_atual), Math.abs(h.k_ref), Math.abs(h.k_refcb));
     [[t.kAtual, h.k_atual], [t.kRef, h.k_ref], [t.kRefcb, h.k_refcb]].forEach(([l, v]) => { const d = el('div'); const i = el('i'); i.style.width = (100 * Math.abs(v) / m) + '%'; const tr = el('span'); tr.append(i); d.append(el('span', null, l), tr, el('em', null, nf(v))); bars.append(d); });
-    box.append(bars, el('p', 'knote', t.negNote + (man.note ? ' · ' + (man['note_' + lang] || man.note) : '')));
+    chart.append(bars, el('p', 'knote', t.negNote));
+    evidence.append(chart, k); box.append(evidence);
+    if (man.note) box.append(el('p', 'knote', man['note_' + lang] || man.note));
     const sc = el('div', 'scen'); sc.append(el('span', null, t.scenarios));
     const btns = [];
-    man.scenarios.forEach(s => { const b = el('button', null, label(s)); b.onclick = () => show(s.id); b.dataset.id = s.id; btns.push(b); sc.append(b); });
+    man.scenarios.forEach(s => { const b = el('button', null, label(s)); b.setAttribute('aria-pressed', 'false'); b.onclick = () => show(s.id); b.dataset.id = s.id; btns.push(b); sc.append(b); });
     const cmp = el('button', 'cta', t.compareAll);
     const local = id => { const o = JSON.parse(JSON.stringify(files[id])); if (lang !== 'pt') o.scenario = label(man.scenarios.find(x => x.id === id)); return o; };
     cmp.onclick = () => { saved.length = 0; man.compare.forEach(id => saved.push(local(id))); compare(); switchTab('compare'); };
@@ -219,13 +199,19 @@
       render(local(id));
       btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
       document.getElementById('notice').textContent = t.notice;
+      document.getElementById('notice').dataset.mode = 'research';
       const s = man.scenarios.find(x => x.id === id); document.getElementById('status').textContent = t.loaded + label(s) + ' | ' + files[id].source + ' | ' + files[id].unit;
     }
-    if (new URLSearchParams(location.search).get('demo') !== '1') show(man.default);
+    if (new URLSearchParams(location.search).get('demo') !== '1' && !current) show(man.default);
   }
 
   addToolkit();
-  loadResearch();
+  document.getElementById('demo').addEventListener('click', e => {
+    if (e.isTrusted) document.getElementById('dashboard').scrollIntoView({ block: 'start' });
+  });
+  loadResearch().catch(() => {
+    if (!current) { const n = document.getElementById('notice'); n.textContent = ui.loadError; n.dataset.mode = 'error'; }
+  });
   // the page may have rendered the demo before this module loaded
   if (new URLSearchParams(location.search).get('demo') === '1') { const d = document.getElementById('demo'); if (d) d.click(); }
 })();
